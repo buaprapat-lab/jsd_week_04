@@ -50,7 +50,7 @@ body {
   /* เทคนิคเงาสองชั้น */
   text-shadow:
     -4px -2px 0px #25f4ee,
-    /* เงาสีฟ้า (Cyan) เยื้องไปทางซ้ายบน */ 4px 2px 0px #fe2c55; /* เงาสีแดง (Magenta) เยื้องไปทางขวาล่าง */
+    /* เงาสีฟ้่าเยื้องไปทางซ้ายบน */ 4px 2px 0px #fe2c55; /* เงาสี Magenta เยื้องไปทางขวาล่าง */
   text-align: center;
   animation: glitch 0.3s infinite; /*ตั้งชื่อว่า glitch */
 }
@@ -77,3 +77,10 @@ body {
       3px 1px 0px #fe2c55;
   }
 }
+
+a:hover(
+  : greenyellow;
+  font-size: 
+)
+Cloud White (#F8FAFC)
+Muted Pastel Blue (#B9D7EA)
