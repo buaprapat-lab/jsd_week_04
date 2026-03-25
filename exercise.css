@@ -1,0 +1,79 @@
+* {
+  box-sizing: border-box;
+}
+
+h2 {
+  color: aquamarine;
+  background-color: antiquewhite;
+}
+
+body {
+  font-family: "Segoe UI";
+  font-weight: 300;
+  color: #333;
+  background-color: #f9f9f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+}
+
+.container {
+  width: 90%;
+  max-width: 700px;
+  background: #ececec;
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.hero {
+  background-color: #aacbd7;
+  color: #fff;
+  padding: 30px 10px;
+  text-align: center;
+}
+
+.hero__subtitle {
+  color: rgb(222, 226, 231);
+  font-style: italic;
+}
+
+.tiktok-effect {
+  font-family: sans-serif;
+  font-size: 80px;
+  font-weight: bold;
+  color: white; /* สีหลักของตัวอักษร */
+  background-color: black; /* พื้นหลังต้องเข้มถึงจะเห็นชัดแบบ TikTok */
+  padding: 20px;
+
+  /* เทคนิคเงาสองชั้น */
+  text-shadow:
+    -4px -2px 0px #25f4ee,
+    /* เงาสีฟ้่าเยื้องไปทางซ้ายบน */ 4px 2px 0px #fe2c55; /* เงาสี Magenta เยื้องไปทางขวาล่าง */
+  text-align: center;
+  animation: glitch 0.3s infinite; /*ตั้งชื่อว่า glitch */
+}
+/* ค่าที่ 1 (-4px): ระยะเงาในแนวนอน (แกน X)
+
+ค่าที่ 2 (-2px): ระยะเงาในแนวตั้ง (แกน Y)
+
+ค่าที่ 3 (0px): ความฟุ้งของเงา (Blur) ในโลโก้ TikTok จะใช้เป็น 0 เพื่อให้ขอบคมชัด */
+
+@keyframes glitch {
+  0% {
+    text-shadow:
+      -3px -1px 0px #25f4ee,
+      3px 1px 0px #fe2c55;
+  }
+  50% {
+    text-shadow:
+      -1px 2px 0px #25f4ee,
+      1px -2px 0px #fe2c55;
+  }
+  100% {
+    text-shadow:
+      -3px -1px 0px #25f4ee,
+      3px 1px 0px #fe2c55;
+  }
+}
