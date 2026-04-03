@@ -7,16 +7,17 @@
     
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
+      // กำหนดค่า Design System
       tailwind.config = {
         theme: {
           extend: {
             fontFamily: { sans: ["Google Sans"] },
             colors: {
-              cream: "#F5F2EC",
-              stone: "#E8E3DA",
-              bark: "#8C9DAD",
-              muted: "#7A7267",
-              border: "#D4CFC6",
+              cream: "#F5F2EC", // สีพื้นหลังหลัก
+              stone: "#E8E3DA", // สีพื้นหลังองค์ประกอบรอง
+              bark: "#8C9DAD",  // สีน้ำเงินเทา (main)
+              muted: "#7A7267", // สีข้อความรอง
+              border: "#D4CFC6", // สีเส้นขอบ
             },
             letterSpacing: { widest: "0.18em" },
           },
@@ -33,6 +34,9 @@
 
   <body class="font-sans antialiased bg-cream text-bark">
 
+      <!--==========================
+                   NAV
+            =======================-->
     <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-4 transition-all duration-300">
       <div class="max-w-6xl mx-auto flex items-center justify-between">
         <a href="#" class="flex items-center gap-2 group">
@@ -55,6 +59,9 @@
       </div>
     </nav>
 
+      <!--==========================
+                   HERO
+            =======================-->
     <section class="pt-32 pb-20 md:pt-40 md:pb-28 px-6 md:px-12">
       <div class="max-w-6xl mx-auto">
         <div class="max-w-2xl">
@@ -73,28 +80,38 @@
           </div>
         </div>
 
+          <!--==========================
+                   SOURCE
+            =======================-->
         <div class="mt-16 grid grid-cols-3 gap-3 reveal">
-          <div class="bg-stone rounded-2xl h-48 md:h-64 flex flex-col overflow-hidden">
-            <img src="assests/hero2.webp" class="w-full h-full object-cover flex-grow" alt="Dog nutrition" />
-            <div class="p-3 bg-stone">
-              <p class="text-[10px] text-muted uppercase tracking-widest leading-tight">Sourced from</p>
-              <p class="text-sm font-medium text-bark">Canada</p>
-            </div>
-          </div>
-          <div class="group bg-stone rounded-2xl h-48 md:h-64 flex flex-col justify-center items-center p-6 border border-transparent hover:border-border transition-all cursor-pointer">
-            <div class="text-bark mb-4"><i data-lucide="heart" class="w-10 h-10 stroke-[1.2px]"></i></div>
-            <p class="text-bark text-xs font-light italic tracking-widest opacity-70">for Biscuit & Cereal</p>
-          </div>
-          <div class="bg-stone rounded-2xl h-48 md:h-64 flex flex-col overflow-hidden">
-            <img src="assests/hero3.jpeg" class="w-full h-full object-cover flex-grow" alt="Ingredients" />
-            <div class="p-4 bg-stone">
-              <p class="text-sm font-medium text-bark leading-tight">5 essential<br />health products</p>
-            </div>
-          </div>
-        </div>
-      </div>
+  
+  <div class="bg-stone rounded-2xl h-48 md:h-64 flex flex-col overflow-hidden">
+    <img src="assests/hero2.webp" class="w-full object-cover flex-grow min-h-0" alt="Dog nutrition" />
+    <div class="p-3 bg-stone shrink-0">
+      <p class="text-[10px] text-muted uppercase tracking-widest leading-tight">Sourced from</p>
+      <p class="text-sm font-medium text-bark">Canada</p>
+    </div>
+  </div>
+
+  <div class="group bg-stone rounded-2xl h-48 md:h-64 flex flex-col justify-center items-center p-6 border border-transparent hover:border-border transition-all cursor-pointer shrink-0">
+    <div class="text-bark mb-4"><i data-lucide="heart" class="w-10 h-10 stroke-[1.2px]"></i></div>
+    <p class="text-bark text-xs font-light italic tracking-widest opacity-70 text-center">for Biscuit & Cereal</p>
+  </div>
+
+  <div class="bg-stone rounded-2xl h-48 md:h-64 flex flex-col overflow-hidden">
+    <img src="assests/hero3.jpeg" class="w-full object-cover flex-grow min-h-0" alt="Ingredients" />
+    <div class="p-4 bg-stone shrink-0">
+      <p class="text-sm font-medium text-bark leading-tight">5 essential<br />health products</p>
+    </div>
+  </div>
+
+</div>
+
     </section>
 
+      <!--==========================
+                   TRUST
+            =======================-->
     <section class="py-12 border-y border-border/30">
       <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-stretch justify-center">
         <div class="trust-item flex-1 py-6 md:py-4 md:px-10 text-center md:text-left reveal">
@@ -151,6 +168,10 @@
             </div>
           </div>
 
+            <!--==========================
+                    PRODUCTS
+            =======================-->
+
           <div class="product-card flex-shrink-0 w-[85%] md:w-[calc(33.333%-1.25rem)] snap-center bg-white rounded-[2rem] border border-border/40 p-6 md:p-8 flex flex-col shadow-sm">
             <div class="flex justify-between items-start mb-6">
               <span class="text-[10px] px-3 py-1 rounded-full bg-stone/50 text-muted uppercase tracking-wider">Restorative</span>
@@ -197,6 +218,9 @@
       </div>
     </section>
 
+      <!--==========================
+                   PHILOSOPHY
+            =======================-->
     <section id="philosophy" class="py-20 md:py-32 px-6 md:px-12 bg-bark text-cream">
       <div class="max-w-6xl mx-auto">
         <div class="max-w-2xl reveal">
@@ -211,69 +235,77 @@
       </div>
     </section>
 
-   <footer id="footer" class="pt-20 pb-10 px-6 md:px-12 border-t border-border/30 bg-cream">
-      <div class="max-w-6xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          
-          <div class="md:col-span-2">
-            <a href="#" class="flex items-center gap-2 mb-6">
-              <span class="font-bold text-xl tracking-tight text-bark uppercase">
-                <i data-lucide="zodiac-aquarius" class="inline-block mb-1"></i> BARKBOWL
-              </span>
-            </a>
-            <p class="text-sm text-muted leading-relaxed max-w-xs">
-              Longevity-focused dog nutrition, clearly sourced, and carefully simplified for the years ahead.
-            </p>
-          </div>
+    <!--==========================
+                   FOOTER
+            =======================-->
+  <footer id="footer" 
+        class="relative pt-20 pb-10 px-6 md:px-12 border-t border-border/30 bg-cover bg-center bg-no-repeat text-bark"
+        style="background-image: url('assests/footer.jpeg');">
+  
+  <div class="absolute inset-0 bg-cream/90 z-0"></div>
 
-          <div>
-            <h4 class="text-[10px] uppercase tracking-[0.2em] text-bark font-bold mb-6">Shop</h4>
-            <ul class="space-y-4 text-sm text-muted font-medium">
-              <li><a href="#products" class="hover:text-bark transition-colors">All Products</a></li>
-              <li><a href="#" class="hover:text-bark transition-colors">Bundles & Kits</a></li>
-              <li><a href="#" class="hover:text-bark transition-colors">Subscription</a></li>
-              <li><a href="#" class="hover:text-bark transition-colors">Sourcing Map</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 class="text-[10px] uppercase tracking-[0.2em] text-bark font-bold mb-6">About</h4>
-            <ul class="space-y-4 text-sm text-muted font-medium">
-              <li><a href="#philosophy" class="hover:text-bark transition-colors">Our Philosophy</a></li>
-              <li><a href="#" class="hover:text-bark transition-colors">Scientific Research</a></li>
-              <li><a href="#" class="hover:text-bark transition-colors">Sustainability</a></li>
-              <li><a href="#" class="hover:text-bark transition-colors">Contact Us</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="pt-8 border-t border-border/30 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div class="flex flex-col md:flex-row items-center gap-2 md:gap-4">
-            <p class="text-[10px] text-muted uppercase tracking-widest font-medium">
-              © 2026 BARKBOWL — Longevity starts here.
-            </p>
-          </div>
-          
-          <div class="flex gap-6">
-            <a href="#" class="text-muted hover:text-bark transition-all transform hover:scale-110">
-              <i data-lucide="instagram" class="w-5 h-5"></i>
-            </a>
-            <a href="#" class="text-muted hover:text-bark transition-all transform hover:scale-110">
-              <i data-lucide="facebook" class="w-5 h-5"></i>
-            </a>
-            <a href="#" class="text-muted hover:text-bark transition-all transform hover:scale-110">
-              <i data-lucide="twitter" class="w-5 h-5"></i>
-            </a>
-          </div>
-        </div>
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+      
+      <div class="md:col-span-2">
+        <a href="#" class="flex items-center gap-2 mb-6">
+          <span class="font-bold text-xl tracking-tight text-bark uppercase">
+            <i data-lucide="zodiac-aquarius" class="inline-block mb-1"></i> BARKBOWL
+          </span>
+        </a>
+        <p class="text-sm text-muted leading-relaxed max-w-xs">
+          Longevity-focused dog nutrition, clearly sourced, and carefully simplified for the years ahead.
+        </p>
       </div>
-    </footer>
+
+      <div>
+        <h4 class="text-[10px] uppercase tracking-[0.2em] text-bark font-bold mb-6">Shop</h4>
+        <ul class="space-y-4 text-sm text-muted font-medium">
+          <li><a href="#products" class="hover:text-bark transition-colors">All Products</a></li>
+          <li><a href="#" class="hover:text-bark transition-colors">Bundles & Kits</a></li>
+          <li><a href="#" class="hover:text-bark transition-colors">Subscription</a></li>
+          <li><a href="#" class="hover:text-bark transition-colors">Sourcing Map</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-[10px] uppercase tracking-[0.2em] text-bark font-bold mb-6">About</h4>
+        <ul class="space-y-4 text-sm text-muted font-medium">
+          <li><a href="#philosophy" class="hover:text-bark transition-colors">Our Philosophy</a></li>
+          <li><a href="#" class="hover:text-bark transition-colors">Scientific Research</a></li>
+          <li><a href="#" class="hover:text-bark transition-colors">Sustainability</a></li>
+          <li><a href="#" class="hover:text-bark transition-colors">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-8 border-t border-border/30 flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex flex-col md:flex-row items-center gap-2 md:gap-4">
+        <p class="text-[10px] text-muted uppercase tracking-widest font-medium">
+          © 2026 BARKBOWL — Longevity starts here.
+        </p>
+      </div>
+      
+      <div class="flex gap-6">
+        <a href="#" class="text-muted hover:text-bark transition-all transform hover:scale-110">
+          <i data-lucide="instagram" class="w-5 h-5"></i>
+        </a>
+        <a href="#" class="text-muted hover:text-bark transition-all transform hover:scale-110">
+          <i data-lucide="facebook" class="w-5 h-5"></i>
+        </a>
+        <a href="#" class="text-muted hover:text-bark transition-all transform hover:scale-110">
+          <i data-lucide="twitter" class="w-5 h-5"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
 
     <script>
-      // Initialize Icons
+      // 1. เปลี่ยนคำสั่ง data-lucide ให้กลายเป็นรูปไอคอนจริง
       lucide.createIcons();
 
-      // Scroll Reveal Animation
+      // 2. ระบบ Scroll Reveal: ตรวจจับการเลื่อนหน้าจอเพื่อเริ่มเล่นแอนิเมชัน
       const observerOptions = { threshold: 0.1 };
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -283,9 +315,10 @@
         });
       }, observerOptions);
 
+      // เริ่มสังเกตการณ์ทุก Element ที่มี class 'reveal'
       document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-      // Navbar Scroll Effect
+      // 3. Navbar Effect: เมื่อเลื่อนหน้าจอลงมาเกิน 50px ให้เพิ่ม class 'scrolled' เพื่อเปลี่ยนสไตล์
       window.addEventListener("scroll", () => {
         const nav = document.getElementById("navbar");
         window.scrollY > 50 ? nav.classList.add("scrolled") : nav.classList.remove("scrolled");
@@ -294,7 +327,7 @@
   </body>
 </html>
 
-<!--
+<!-- ไว้มาทำต่อ
 
     <script src="mockdata.js"></script>
     <script>
