@@ -1,0 +1,125 @@
+/* --- 1. Global & Animations --- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f5f2ec;
+  color: #2c2416; /* สีน้ำตาลเข้มเกือบดำ */
+  overflow-x: hidden; /* ป้องกันหน้าจอเลื่อนซ้ายขวาเกินจำเป็น */
+}
+
+/* เอฟเฟกต์ค่อยๆ ปรากฏเมื่อ Scroll (Reveal) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change:
+    opacity, transform; /* ช่วยให้ Browser คำนวณ Animation ลื่นขึ้น */
+}
+
+.reveal.visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Delay สำหรับการเรียงลำดับการแสดงผล */
+.reveal-delay-1 {
+  transition-delay: 0.1s;
+}
+.reveal-delay-2 {
+  transition-delay: 0.2s;
+}
+.reveal-delay-3 {
+  transition-delay: 0.3s;
+}
+
+/* --- 2. Navigation --- */
+nav {
+  transition: all 0.4s ease;
+}
+
+/* คลาสที่จะถูกเติมด้วย JS เมื่อ Scroll ลงมา */
+nav.scrolled {
+  background: rgba(245, 242, 236, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px); /* รองรับ Safari */
+  box-shadow: 0 1px 0 #d4cfc6;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+/* --- 3. Product Section & Horizontal Scroll --- */
+
+/* ซ่อน Scrollbar แต่ยังเลื่อนได้ */
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* ควบคุมขนาดการ์ดในแนวนอน */
+#all-products > div {
+  flex: 0 0 85%; /* มือถือ: เห็นใบถัดไปนิดๆ */
+  scroll-snap-align: center;
+  transition:
+    transform 0.5s cubic-bezier(0.2, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+@media (min-width: 768px) {
+  #all-products > div {
+    flex: 0 0 calc(33.333% - 1.25rem); /* จอคอม: แบ่ง 3 คอลัมน์ */
+    scroll-snap-align: start;
+  }
+}
+
+/* ตกแต่ง Product Card */
+.product-card {
+  background: white;
+  border: 1px solid rgba(212, 207, 198, 0.4);
+  border-radius: 2rem;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 12px rgba(44, 36, 22, 0.02);
+  cursor: pointer;
+}
+
+.product-card:hover {
+  border-color: #8c9dad; /* สี bark */
+  box-shadow: 0 20px 40px rgba(140, 157, 173, 0.1);
+  transform: translateY(-6px);
+}
+
+/* --- 4. Buttons & UI Elements --- */
+.btn-primary,
+.btn-outline {
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #7a7267; /* สี muted ที่เข้มขึ้น */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(140, 157, 173, 0.2);
+}
+
+.btn-outline:hover {
+  background-color: #8c9dad;
+  border-color: #8c9dad;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* เอฟเฟกต์รูปภาพใน Hero */
+.bg-stone img {
+  transition: transform 0.7s ease;
+}
+.bg-stone:hover img {
+  transform: scale(1.05); /* รูปซูมเบาๆ เวลาเอาเมาส์จ่อ */
+}
